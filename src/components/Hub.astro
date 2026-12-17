@@ -1,0 +1,14 @@
+---
+// A hub page's sections, each as a heading and a row of buttons.
+import { findPage } from '../data/site';
+
+const page = findPage(Astro.url.pathname.replace(/\/$/, ''));
+---
+{page.sections?.map((s) => (
+  <section>
+    <h2>{s.label}</h2>
+    <ul class="btn-row">
+      {s.items.map((p) => <li><a href={p.href} class="btn">{p.title}</a></li>)}
+    </ul>
+  </section>
+))}

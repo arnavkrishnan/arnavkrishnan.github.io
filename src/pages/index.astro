@@ -1,79 +1,57 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const base = '';
 ---
-<BaseLayout title="Arnav Krishnan" base={base}>
-  <section style="max-width:900px;">
+<BaseLayout title="Arnav Krishnan" description="I am a student at Los Altos High School (class of 2028).">
   <h1>Arnav Krishnan</h1>
-  <div style="display:flex; flex-direction:column; align-items:flex-start; margin-bottom:1rem;">
-  <img
-    src={`${base}/images/me.jpg`}
-    alt="Arnav Krishnan"
-    style="width:320px; height:auto; border:1px solid #ddd;"
-  />
 
-  <p style="margin-top:0.5rem; font-size:0.9rem; color:#666;">
-    Me in Hawaii, one of the many U.S. states in which I do not <a href={`${base}/images/Map.png`} target="_blank" rel="noopener">reside</a>.
+  <div class="photo-block">
+  <img src="/images/me.jpg" alt="Arnav Krishnan" class="portrait" />
+  <p class="muted">
+    Me in Hawaii, one of the many U.S. states in which I do not <a href="/images/Map.png" target="_blank" rel="noopener">reside</a>.
   </p>
-</div>
-    <h4>About Me</h2>
+  </div>
+
+  <h4>About Me</h4>
   <p>
     I am a student at Los Altos High School (class of 2028). I have lived in Los Altos since my 3rd grade, and have lived in the Bay Area since my 0th birthday. I enjoy Mathematics, both pure and applied. I also enjoy Club 420 sailing, and am an instructor at Shoreline Lake. In my free time, I like to play chess, especially bullet.
   </p>
 
-  <section>
-    <h2>Contact</h2>
-    <p>Feel free to contact me via the methods below:</p>
-    <ul style="list-style: none; padding: 0;">
-      <li style="margin-bottom: 0.5rem;">
-        Email:
-        <a id="email-link"></a>
-        <small>(obfuscated to reduce spam)</small>
-        <button class="copy-btn" data-copy="arnav.s.krishnan@gmail.com">Copy</button>
-      </li>
-      <li>
-        GitHub:
-        <a href="https://github.com/arnavkrishnan" target="_blank" rel="noopener">github.com/arnavkrishnan</a>
-      </li>
-    </ul>
-  </section>
-
-  <script>
-    const user = "arnav.s.krishnan";
-    const domain = "gmail.com";
-
-    const email = `${user}@${domain}`;
-    const link = document.getElementById("email-link");
-
-    link.href = `mailto:${email}`;
-    link.textContent = "arnav dot s dot krishnan at gmail dot com";
-  </script>
-
-  <script type="module">
-    const buttons = document.querySelectorAll('.copy-btn');
-
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const text = btn.dataset.copy;
-
-        navigator.clipboard.writeText(text).then(() => {
-          const original = btn.textContent;
-
-          btn.textContent = '👍';
-          btn.style.opacity = 0;
-          btn.style.transition = 'opacity 0.2s';
-          requestAnimationFrame(() => btn.style.opacity = 1);
-
-          setTimeout(() => {
-            btn.style.opacity = 0;
-            setTimeout(() => {
-              btn.textContent = original;
-              btn.style.opacity = 1;
-            }, 200);
-          }, 1000);
-        });
-      });
-    });
-  </script>
-</section>
+  <h2>Contact</h2>
+  <p>Feel free to contact me via the methods below:</p>
+  <ul class="plain-list">
+    <li>
+      Email:
+      <a id="email-link"></a>
+      <small>(obfuscated to reduce spam)</small>
+      <button type="button" class="btn small" id="copy-email">Copy</button>
+    </li>
+    <li>
+      GitHub:
+      <a href="https://github.com/arnavkrishnan" target="_blank" rel="noopener">github.com/arnavkrishnan</a>
+    </li>
+  </ul>
+  <p>For my CV/resume, please email me.</p>
 </BaseLayout>
+
+<script>
+  // Built at runtime so the address never appears in the page source.
+  const email = ['arnav.s.krishnan', 'gmail.com'].join('@');
+
+  const link = document.getElementById('email-link') as HTMLAnchorElement;
+  link.href = `mailto:${email}`;
+  link.textContent = 'arnav dot s dot krishnan at gmail dot com';
+
+  const btn = document.getElementById('copy-email') as HTMLButtonElement;
+  btn.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(email);
+    btn.style.transition = 'opacity 0.2s';
+    btn.textContent = '👍';
+    setTimeout(() => {
+      btn.style.opacity = '0';
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.style.opacity = '1';
+      }, 200);
+    }, 1000);
+  });
+</script>

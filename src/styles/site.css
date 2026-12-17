@@ -1,0 +1,266 @@
+/* Shared styles. The page itself keeps the browser's default fonts. */
+
+/* Every page's content sits in one left-aligned column, flush with the nav. */
+.page {
+  max-width: 900px;
+}
+
+/* Tighter than the browser defaults. */
+hr {
+  margin: 0.4rem 0;
+}
+h1 {
+  margin: 0.6rem 0 0.4rem;
+}
+h2 {
+  margin: 1rem 0 0.4rem;
+}
+h3,
+h4 {
+  margin: 0.8rem 0 0.3rem;
+}
+p,
+ul,
+ol,
+figure {
+  margin: 0.4rem 0;
+}
+
+/* MENU BAR: top-level links, each with a dropdown that opens on hover */
+
+.menubar {
+  display: flex;
+  gap: 1.25rem;
+}
+.menubar .top {
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
+}
+.menubar a.top {
+  cursor: pointer;
+}
+.menubar .top:hover,
+.menubar .top.active {
+  text-decoration: underline;
+}
+.menubar .top.active {
+  font-weight: bold;
+}
+
+.menu,
+.menu-item {
+  position: relative;
+}
+.dropdown {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  padding: 0.25rem 0.5rem;
+  background: #fff;
+  border: 1px solid #000;
+}
+.menu-item > .dropdown {
+  top: -0.25rem;
+  left: 100%;
+}
+/* Open on hover, or while tabbing through with the keyboard. */
+.menu:hover > .dropdown,
+.menu:has(:focus-visible) > .dropdown,
+.menu-item:hover > .dropdown,
+.menu-item:has(:focus-visible) > .dropdown {
+  display: block;
+}
+/* Touch screens have no hover: tapping "Robotics" focuses it, which opens the
+   menu; tapping anywhere else closes it. */
+@media (hover: none) {
+  .menu:focus-within > .dropdown {
+    display: block;
+  }
+}
+.menu-label {
+  font-weight: bold;
+}
+.menu-label:not(:first-child) {
+  margin-top: 0.25rem;
+}
+.menu-item > a {
+  display: block;
+  padding-right: 1rem;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.menu-item:hover > a,
+.menu-item > a:focus-visible {
+  text-decoration: underline;
+}
+
+/* SUB-HEADER: breadcrumbs + previous/next, under the nav on series pages */
+
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+.subnav a {
+  color: inherit;
+  text-decoration: none;
+}
+.subnav a:hover {
+  text-decoration: underline;
+}
+.subnav .here {
+  color: #000;
+}
+.subnav .steps a + a {
+  margin-left: 1rem;
+}
+
+/* BUTTONS: one look for every button and button-like link. */
+
+.btn {
+  display: inline-block;
+  font: 13.3333px Arial, sans-serif;
+  line-height: normal;
+  color: #000;
+  background-color: #efefef;
+  border: 2px outset #000;
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.small {
+  font-size: 11px;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* TEXT */
+
+.muted {
+  font-size: 0.9rem;
+  color: #666;
+}
+.subtitle {
+  font-weight: normal;
+  color: #555;
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+}
+.plain-list {
+  list-style: none;
+  padding: 0;
+}
+.plain-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* IMAGES AND VIDEO */
+
+/* Homepage photo with its caption right underneath. */
+.photo-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.photo-block p {
+  margin-top: 0.5rem;
+}
+.portrait {
+  width: 320px;
+  height: auto;
+  border: 1px solid #ddd;
+}
+
+.figure img {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.figure figcaption {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  color: #555;
+}
+.figure-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.figure-row .figure {
+  flex: 1;
+  min-width: 250px;
+  margin: 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.gallery figure {
+  margin: 0;
+}
+.gallery img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.gallery figcaption {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+.video {
+  width: 100%;
+  max-width: 720px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #000;
+}
+
+/* BOXES */
+
+.mono-box {
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 2rem 0;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+.mono-box h2 {
+  margin-top: 0;
+}
+.mono-box ul {
+  padding-left: 1.2rem;
+}
+
+.center {
+  text-align: center;
+  padding: 2rem 0;
+}

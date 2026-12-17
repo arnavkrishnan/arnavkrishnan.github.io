@@ -57,7 +57,7 @@ function InteractiveShaft({ path, scale = 1 }) {
   );
 }
 
-export default function ShaftModels({ base }) {
+export default function ShaftModels() {
   return (
     <div
       style={{
@@ -68,10 +68,10 @@ export default function ShaftModels({ base }) {
       }}
     >
       <div style={{ flex: 1, minWidth: '300px' }}>
-        <InteractiveShaft path={`${base}/models/sprocket-shaft.gltf`} scale={50} />
+        <InteractiveShaft path={`/models/sprocket-shaft.gltf`} scale={50} />
       </div>
       <div style={{ flex: 1, minWidth: '300px' }}>
-        <InteractiveShaft path={`${base}/models/wheel-shaft.gltf`} scale={50} />
+        <InteractiveShaft path={`/models/wheel-shaft.gltf`} scale={50} />
       </div>
     </div>
   );

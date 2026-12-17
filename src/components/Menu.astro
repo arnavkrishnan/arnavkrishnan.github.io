@@ -1,0 +1,19 @@
+---
+// A dropdown listing a page's sections; pages with their own sections fly out to the right.
+import type { Page } from '../data/site';
+
+const { page } = Astro.props as { page: Page };
+---
+<div class="dropdown">
+  {page.sections!.map((s) => (
+    <>
+      <div class="menu-label">{s.label}:</div>
+      {s.items.map((p) => (
+        <div class="menu-item">
+          <a href={p.href}>{p.title}{p.sections && ' ›'}</a>
+          {p.sections && <Astro.self page={p} />}
+        </div>
+      ))}
+    </>
+  ))}
+</div>

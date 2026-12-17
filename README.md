@@ -1,43 +1,21 @@
-# Astro Starter Kit: Minimal
+# arnavkrishnan.github.io
+
+Personal site, built with [Astro](https://astro.build) and deployed to GitHub Pages.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # local server at http://localhost:4321
+npm run build    # static site in dist/, plus the search index (Pagefind)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Pushing to `main` builds and deploys automatically (`.github/workflows/deploy.yml`).
 
-## 🚀 Project Structure
+## Where things live
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/pages/`: one file per page; the folders match the URLs (`robotics/i/`, `robotics/ii/`, `aden/`)
+- `src/data/site.ts`: the site tree. The top menu, hub pages, breadcrumbs and ←/→ links are all built from it, so a new page goes here too
+- `src/layouts/`: the page shell (nav, content column, footer) shared by every page
+- `src/components/`: `DocCard` (PDF + embedded HTML), `Carousel`, `Hub` (a hub page's button rows), `Menu` (dropdowns), `SubHeader` (breadcrumbs), `ShaftModels` (3D viewer)
+- `src/styles/site.css`: shared styles, including the `.btn` button look
+- `public/`: images, videos, documents, served as-is
+- `astro.config.mjs`: redirects from the old URLs

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Carousel from '../../../components/Carousel.astro';
+
+const progressChecks = [1, 2, 3, 4, 5, 6].map((n) => ({
+  src: `/images/nc3-prog-checks/${n}.png`,
+  alt: `Unit ${n} Progress Check Completion`,
+}));
+---
+<BaseLayout title="NC3 Introduction to Mechatronics" description="The NC3 Introduction to Mechatronics course provides foundational knowledge in the integration of mechanical, electrical, and computer systems.">
+  <h1>NC3 Introduction to Mechatronics</h1>
+  
+  <section> <h2>About This Certification</h2> <p> The NC3 Introduction to Mechatronics course provides foundational knowledge in the integration of mechanical, electrical, and computer systems. This comprehensive program covers essential topics including basic electronics, sensors and actuators, programmable logic controllers (PLCs), robotics fundamentals, automation technology, electro-pneumatic systems, and importantly: safety. I use an electronic book to learn material, which is tested in progress checks on Canvas- see the pictures below. </p> <p> <strong>Status:</strong> Currently in progress, about halfway through to the final exam. I have completed Units 1-6, demonstrating proficiency in fundamental mechatronics concepts including Safety, the Fundamentals of Automation Technology, Electro-Pneumatic Systems, FluidSIM, and Stacking Magazines. I have also made a container lid control program project using FluidSIM 6. </p> </section>
+
+  <section>
+    <h2>Project Files</h2>
+    <p>Download the fluid simulation circuit file:</p>
+    <p><a href={`/files/fluidsim.circ`} download>fluidsim.circ</a></p>
+  </section>
+
+  <section>
+    <h2>Progress Check Completions</h2>
+    <p>Below are completion certificates for Units 1-6 progress checks:</p>
+    
+    <Carousel items={progressChecks} />
+  </section>
+</BaseLayout>

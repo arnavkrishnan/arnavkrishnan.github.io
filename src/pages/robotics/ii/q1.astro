@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DocCard from '../../../components/DocCard.astro';
+
+const rotations = [
+  {
+    slug: 'assembly',
+    name: 'Assembly',
+    week: 'Week of August 17',
+    lead: 'Ethan',
+    summary: [
+      "For today, I was with the Assembly group. We focused on the foundational aspects of assembly, such as maintenance techniques and hardware selection. We covered using Loctite as a thread-locker: since some screws do not have nuts on the end, and many of these are critical to the robot, they must be secured with Loctite. We covered the different grades: blue, the standard one we will be using for Robotics; green, which there is significantly less of, and is stronger; and red, which should essentially never be used. We learned that we cannot rely on the color of the label on the outside of the bottle. Although the word \"THREADLOCK\" appears to have a blue background, this is not indicative of the strength, nor color, of the Loctite.",
+      "We also learned that standard oils, such as WD-40, should not be used as a primary lubricant. Instead, we use a grease (colloquially referred to as \"strawberry jam\") for the gears. Finally, we went over the batteries available to our team, distinguishing between competition and practice batteries, to prevent cell degradation and voltage drop, which is a significant concern come competition time.",
+      "On Wednesday, we focused on the pneumatic riveting process, including how to choose the correct drill bit diameter to drill out the center piece of a rivet without damaging the parent hole. One primary challenge is that rivets are often not placed neatly on a piece of metal with nice holes; often, they are locked in tight areas, where the risk of an off-angle rivet gun placement is drastically increased and you need to be much more careful.",
+      "On Friday, we learned the process of putting a swerve drive together. One thing I noticed is that the tread around the wheels has 2 screws as fasteners, so the wheel is not perfectly uniform. I expect the effect is very small, because the screw head is so short, but I am curious if it causes the robot to lose traction periodically. We also saw why it is so important that metal-to-metal screws without nuts on the other end receive Loctite: only blue, on 1–3 threads of the screw."
+    ],
+    images: ['Blue Loctite 243 thread-locker', 'Riveting practice on aluminum tube', 'Swerve module with a Kraken motor', 'Swerve module gearbox during assembly']
+  },
+  {
+    slug: 'cnc',
+    name: 'CNC',
+    week: 'Week of August 24',
+    lead: 'Farhan',
+    summary: [
+      "I used our first class to set up the software the rest of the week would depend on, mainly Autodesk Fusion. It was very cool to see how a single program supported sketching, solid features, simulation, CAD, machine output, etc., and I initially felt a little in over my head with all the features available. The main challenge was a practical one: my Mac was already running low on storage, and Fusion used up 20 gigabytes.",
+      "On Wednesday, I moved from learning the interface to creating a part that could actually be manufactured, working with Farhan. The model is a flat, rectangular plate with softened outside corners, a large circular opening, two small circular holes, a rounded-rectangle opening, and a rounded-rectangle \"pocket\" that does not go all the way through. For me, the challenge was translating a visually simple plate into multiple machining decisions. A large opening and a rounded pocket, even if the same general square shape, have very different machining processes.",
+      "On Friday, our group connected the digital workflow to the physical CNC router. The stock was secured with clamps in a few places (which is very important!), and all 4 of us stayed close to the piece while it was cut. Farhan explained that while technically the CNC shouldn't need supervision, things will go wrong, things will break, and so it is very important to be there. The finished part broadly matches the Fusion model, but there is rough, chipped-looking material around parts of the large circular opening, even after I deburred it. I believe workholding vibration is the most likely cause, so in the future I will place the clamps near the cutting area and clamp them very tight."
+    ],
+    images: ['Plate modeled in Fusion', 'Toolpath simulation for the large opening', 'Cutting on the CNC router', 'Finished CNC-cut part']
+  },
+  {
+    slug: 'machining',
+    name: 'Machining',
+    week: 'Week of August 31',
+    lead: null,
+    summary: [
+      "This task focused on building comfort and precision while using the drill press. One key part was zeroing the drill press using the zeroing bit, something I was not familiar with. It sets a reliable reference point on the workpiece, so hole positions can be measured from an origin rather than eyeballed. Any error in this carries through to every hole made after, so we re-checked the zero each time we repositioned the block. On my first couple attempts, the bit would move slightly after touching the metal; I think I was going too fast, and this went away once I started moving a bit slower.",
+      "Next, we used the lathe to drill into the end of a hex shaft and then threaded the hole so it could accept a screw. Tapping was a much slower, more deliberate process than drilling, because the tap has to be backed off periodically to clear metal shavings and keep it from binding or snapping. I would turn the tap a full rotation forward, then half a rotation back, until the threads reached my desired depth. This was my first time tapping a hole, so I went slowly and checked alignment often. Once it was finished, I threaded a screw partway in by hand to confirm the threads were cut properly, which I was very glad to see they were!"
+    ],
+    images: ['Workpiece in the drill press vise', 'Digital readout after zeroing', 'Drilling the practice block', 'Tapped hole in the end of a hex shaft']
+  },
+  {
+    slug: 'prototyping',
+    name: 'Prototyping',
+    week: 'Week of September 8',
+    lead: 'Will',
+    summary: [
+      "The goal for this week was to design a mechanism that could reliably grab and release an irregular object: a white PVC cross fitting. Most challenging is that depending on how it lands, it can present an entirely different profile to the mechanism: cross-shaped, T-shaped when on its side, or, worst of all, resting diagonally with no intuitive way to be picked up.",
+      "My contribution was ideation and initial concept sketches. I started with a hook-style arm, but realized a hook would only work if the cross landed with an opening facing sideways, which was far too chance-dependent. I also designed a two-arm pinching idea, but it was a bit too convoluted. The idea we settled on was soft, compressive foam wheels spun by drills, spinning inward to squeeze the PVC cross and pull it in, similar to an intake on a competition robot.",
+      "In CAD, the main challenge was the belt path and gear sizes. We didn't have the belts and gears on hand when modeling, so we had to estimate, and the belt lengths in the model did not match what we actually had. In hindsight, we should have measured every belt and gear before CADding. On Friday, we laser cut the side plates and built it; my contribution was assembling one physical half of the prototype.",
+      "The result was somewhat limited success. We were able to grab the cross and lift it into our \"chamber,\" and it would stay there as long as the wheels kept running. However, the mismatched belts caused uneven tension, and since we did not put enough hot glue on the bearings, they would occasionally fly out. Also, in certain orientations of the PVC pipe, we would have to rotate the mechanism as much as 90 degrees. Our teacher explained that you never want to build a mechanism that requires that much precision: a good mechanism should be forgiving, and ours was not. Next time, I will re-measure everything before CADding, make sure everything is actually fastened, and think about the problem from all angles. Literally!"
+    ],
+    images: ['The PVC cross fitting', 'Prototype side plate and belt path in Onshape', 'Laser-cut side plate and hex shafts', 'Assembled prototype with belts and wheels']
+  },
+  {
+    slug: 'code',
+    name: 'Code',
+    week: 'Week of September 14',
+    lead: null,
+    summary: [
+      "Monday was mainly a day of preparation. I installed WPILib 2026 and Phoenix Tuner X (since my laptop is a Mac, some FRC tools, like NI Game Tools, are Windows-only). I read the driver station key shortcuts, which was very important for safety: the Space key emergency stops the robot, even when the driver station window isn't active, and Enter disables it. I also reviewed Java, since my skills had waned since AP Comp Sci, especially lambdas, which WPILib commands use, like runOnce(() -> ...). I was the only member of my group this week.",
+      "Next, I created a command-based project with our team number, 114. WPILib does not include CTRE code, so I installed the Phoenix 6 2026 vendordep, but this caused the build to fail, an issue I was stuck on for a while. I realized I needed to downgrade to the newest 2025 version. Later, DogLog caused a similar issue, but I realized very quickly that it was a downgrading issue and resolved it much faster.",
+      "In Phoenix Tuner X, I checked position and velocity in the signals tab. Twisting the motor by hand changed both lines, confirming the encoder worked. It was also really cool to physically see concepts we learned in calculus: I moved the motor in a periodic sine wave, and the velocity was a sine wave of the same magnitude, just offset. I then wrote Testboard.java and RobotContainer.java, logged motor data to Elastic with DogLog, and replaced the constant voltage with a PID controller, still limited to 6 V. I started with all gains at 0, raised kP until I saw oscillations, then raised kD until they stopped. I never had to use kI, as no consistent offset appeared.",
+      "I learned a ton about how we can write code to effectively control the robot, and feel confident (and excited!) to work on this in the future."
+    ],
+    images: ['Testboard subsystem in Java', 'Successful Gradle build', 'Position and velocity plots in Tuner X', 'Configuring the Talon FX in Tuner X']
+  },
+  {
+    slug: 'cad',
+    name: 'CAD',
+    week: 'Week of September 21',
+    lead: 'Aner',
+    summary: [
+      "We used the FRCDesign.org learning course, which focuses on tools that are relevant to FRC. I had some prior Onshape experience, so it was tempting to skip ahead to the modeling, but as I began, I realized my skills were far more rusty than I imagined.",
+      "Our task was to CAD the course's example swerve drivetrain from scratch, matching each feature. I started with the tubes, using Tube Converter to add the holes, then imported 4 motors and used Fastened Mate to join them. For the belly pan, I cut out the corners with the mirror tool, added diagonal ribs with a linear pattern and a mirror over the center, and fastened the power distribution hub to it.",
+      "It was a bit frustrating, spending a lot of time \"debugging\" the CAD. In the images, there is a single vertical rib going down the center of the belly pan. Just minutes before writing my report, I realized I forgot to hit \"Q\" when creating the line to mirror the ribs over, so the mirror line became a rib as well! For critical errors, like dimensions not adding up, Onshape clearly tells you. It's the subtle issues that take a while to fix. The key lesson I learned is that CAD models should be built so they are easy to change and replicate."
+    ],
+    images: ['Power distribution hub mounted on the belly pan', 'Building the rib pattern', 'Belly pan with frame tube', 'Completed swerve drivetrain']
+  },
+  {
+    slug: 'electrical',
+    name: 'Electrical',
+    week: 'Week of September 28',
+    lead: 'Ishika',
+    summary: [
+      "We started with how power travels through the robot. Power starts at the 12 V battery, passes through the main breaker (the robot's main on/off switch), and enters the power distribution hub, which splits it into channels, each with its own fuse. A lower gauge number is a thicker wire that can carry more current, so the battery leads are the thickest wires on the robot. The radio connects the robot to the driver station and plugs into the RoboRIO over Ethernet, and the CAN wire is the yellow and green \"daisy chain,\" twisted so the electrical noise cancels out. Since it is a chain, one bad connection can propagate down it, affecting multiple devices (this ended up being quite important later...).",
+      "For crimping, the terminal has two sets of wings: one grips the bare copper and the other grips the insulation. One challenge I faced is that I would put both on the insulation or both on the copper, which didn't work.",
+      "The final thing we did was a \"debugging game.\" Our lead had deliberately introduced electrical faults into the robot, and our task was to find and fix them. We immediately noticed the flashing lights on the motors, and found two CAN wires that weren't properly attached. Once we cleaned those up, the robot was working again! My key lesson is that many faults are simply electrical or physical, and having a plan to tackle them is much better than guessing and checking."
+    ],
+    images: ['Power distribution hub and wiring', 'Crimping and stripping tools', 'Crimping a connector', 'Debugging the robot\'s wiring']
+  }
+];
+---
+
+<BaseLayout title="Robotics II | Quarter 1 Rotations" description="This quarter, I spent a week with each of the seven technical sub-teams.">
+    <h1>Robotics II: Quarter 1 Rotations</h1>
+
+
+    <ul class="btn-row">
+      {rotations.map((r) => <li><a href={`#${r.slug}`} class="btn">{r.name}</a></li>)}
+      <li><a href="#next" class="btn">Quarter 2</a></li>
+    </ul>
+
+    <section id="reflection">
+      <h2>Overall Reflection</h2>
+      <ul>
+        <li>Every sub-team depends on the others. A choice in CAD can cause problems for whoever machines or assembles the part.</li>
+        <li>Most of our problems came from small things we didn't check: belt lengths on the prototype, re-zeroing on the drill press, two loose CAN wires, and library versions in code.</li>
+        <li>Next time, I'll measure the real parts before designing and check my setup early, especially when someone else will use what I make.</li>
+        <li>To program a mechanism, I need to know its gear ratio, where the encoder is, and the CAN ID of each device.</li>
+      </ul>
+    </section>
+
+    {rotations.map((r, i) => (
+      <section id={r.slug}>
+        <h2>{i + 1}. {r.name}</h2>
+        <p class="muted">
+          {r.week}{r.lead ? ` · Lead: ${r.lead}` : ''}
+        </p>
+
+        {r.summary.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <div class="gallery">
+          {r.images.map((caption, k) => (
+            <figure>
+              <a href={`/images/robotics-ii/${r.slug}/${k + 1}.jpg`} target="_blank" rel="noopener">
+                <img
+                  src={`/images/robotics-ii/${r.slug}/${k + 1}.jpg`}
+                  alt={caption}
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <DocCard
+          title={`Weekly Report: ${r.name} (${r.week})`}
+          pdfHref={`/documents/robotics-ii/${r.slug}.pdf`}
+        />
+      </section>
+    ))}
+
+    <section id="next">
+      <h2>Quarter 2 Focus</h2>
+      <ul>
+        <li>Main: code. It was my favorite rotation, and AP Computer Science and <a href="/aden">ADEN</a> (sensors, interrupts, and state machines on the RSLK robots) prepared me for it. I want to work on a real robot subsystem, learn more about command-based code and closed-loop control, and use simulation and logs to debug.</li>
+        <li>Second: CAD. I want to get my Onshape skills back with more of the FRCDesign.org course, and learn to build models that are easy to change. Knowing gear ratios, sensor positions, and range of motion also helps with code.</li>
+      </ul>
+    </section>
+</BaseLayout>

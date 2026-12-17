@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { adenDoc } from '../../data/site';
+import DocCard from '../../components/DocCard.astro';
+---
+
+<BaseLayout title="Hashes | ADEN Project" description="This project explores how hashing functions distribute data across fixed-size tables and how different collision resolution strategies affect performance in practice.">
+    <h1>Hashes</h1>
+
+    {/* PROJECT DESCRIPTION */}
+    <section>
+      <h2>Project Description</h2>
+      <p>
+        This project explores how hashing functions distribute data across fixed-size tables and how different collision resolution strategies affect performance in practice.
+        I implemented and tested several hashing techniques, then compared how each one behaves under different load factors and input patterns.
+      </p>
+      <p>
+        It also connects theoretical/mathematical ideas like modular arithmetic (for cycles) and probability (when it comes to performance) with more practical design decisions used in real-world data structures such as hash maps.
+      </p>
+    </section>
+
+    {/* VISUAL */}
+    <section>
+    </section>
+
+    {/* HASHING ALGORITHMS */}
+    <section>
+      <h2>Hashing Algorithms</h2>
+
+      <ul>
+        <li>
+          <strong>Linear Probing:</strong> Handles collisions by checking the next available slot in sequence.
+          It’s simple to implement, but performance can degrade due to clustering when the table becomes full.
+        </li>
+
+        <li>
+          <strong>Quadratic Probing:</strong> Reduces clustering by using quadratic offsets when searching for an open slot.
+          This improves distribution compared to linear probing, especially at moderate load factors.
+        </li>
+
+        <li>
+          <strong>Linked List (Chaining):</strong> Stores multiple values at each index using a linked list.
+          This approach stays more stable under higher load factors since collisions don’t block insertion.
+        </li>
+
+        <li>
+          <strong>Cuckoo Hashing:</strong> Uses two hash functions and resolves collisions by “kicking out” existing elements and relocating them.
+          It achieves very fast lookups in most cases but comes with higher complexity and memory usage.
+          It is named after the Cuckoo bird, who lay their eggs in other birds' nests and "kick out" the original bird's eggs.
+        </li>
+      </ul>
+    </section>
+
+    {/* ANALYSIS */}
+    <section>
+      <h2>Summary of Hash Analysis</h2>
+
+      <p>
+        Performance varied quite a bit across implementations depending on load factor and input distribution.
+        Interestingly, datasets with clustered values (Dataset D) sometimes performed just as well as, or even better than, uniformly distributed ones thanks to how effectively the hash function spread values.
+      </p>
+
+      <p>
+        Linear and quadratic probing behaved as expected, with performance dropping as the load factor increased.
+        Chaining remained more stable under heavier loads, while cuckoo hashing consistently produced the fastest lookup times, though with higher memory cost.
+      </p>
+
+      <p>
+        Overall, the results highlight the tradeoffs between simplicity, speed, and memory usage when designing hash tables.
+      </p>
+
+      <div>
+        <DocCard
+          title="Hash Analysis Report"
+          {...adenDoc('Arnav Krishnan - Hash Analysis', 'Arnav Krishnan - Hash Analysis/ArnavKrishnanHashAnalysis.html')}
+        />
+      </div>
+    </section>
+
+    {/* KEY LEARNINGS */}
+    <section>
+      <h2>Key Learnings</h2>
+
+      <ul>
+        <li>
+          Good hash function design often matters more than the raw distribution of input data.
+        </li>
+        <li>
+          Each collision resolution strategy introduces its own balance of speed, memory usage, and complexity.
+        </li>
+        <li>
+          Load factor is one of the strongest indicators of how a hash table will perform under stress.
+        </li>
+        <li>
+          Real-world benchmarking doesn’t always match theoretical expectations and can reveal unexpected behavior.
+        </li>
+        <li>
+          Cuckoo hashing delivers strong lookup performance, but it requires careful implementation and more memory.
+        </li>
+      </ul>
+    </section>
+</BaseLayout>

@@ -1,58 +1,57 @@
 ---
-const slugify = (value) =>
-  String(value)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-
-const {
-  title,
-  pdfHref,
-  htmlHref,
-  iframeId = slugify(title),
-  iframeTitle = title
-} = Astro.props;
-
-const hasHtml = Boolean(htmlHref);
+// A document with a PDF download and, optionally, an expandable HTML copy.
+const { title, pdfHref, htmlHref } = Astro.props;
 ---
-
-<div style="border:1px solid #eee; padding:0.75rem; border-radius:8px; margin-top:0.75rem;">
-  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+<div class="doc">
+  <div class="doc-head">
     <strong>{title}</strong>
-
-    <div style="display:flex; gap:0.5rem; align-items:center;">
-      <a
-        href={pdfHref}
-        download
-        target="_blank"
-        rel="noopener"
-        style="font-size:0.9rem; color:#0b66c3;"
-      >
-        Download PDF
-      </a>
-
-      {hasHtml ? (
-        <button
-          type="button"
-          aria-expanded="false"
-          class="toggle-btn"
-          data-target={iframeId}
-          style="padding:0.35rem 0.5rem; border-radius:6px;"
-        >
-          View HTML
-        </button>
-      ) : null}
+    <div class="doc-actions">
+      <a href={pdfHref} download target="_blank" rel="noopener" class="doc-pdf">Download PDF</a>
+      {htmlHref && <button type="button" class="btn doc-toggle" aria-expanded="false">View HTML</button>}
     </div>
   </div>
-
-  {hasHtml ? (
-    <div id={iframeId} style="margin-top:0.5rem; display:none;">
-      <iframe
-        src={htmlHref}
-        style="width:100%; height:520px; border:1px solid #ddd; border-radius:6px;"
-        loading="lazy"
-        title={iframeTitle}
-      />
-    </div>
-  ) : null}
+  {htmlHref && <iframe src={htmlHref} loading="lazy" title={title} hidden></iframe>}
 </div>
+
+<style>
+  .doc {
+    border: 1px solid #eee;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-top: 0.75rem;
+  }
+  .doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .doc-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .doc-pdf {
+    font-size: 0.9rem;
+    color: #0b66c3;
+  }
+  iframe:not([hidden]) {
+    display: block;
+    width: 100%;
+    height: 520px;
+    margin-top: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.doc-toggle').forEach((btn) => {
+    const frame = btn.closest('.doc')!.querySelector('iframe')!;
+    btn.addEventListener('click', () => {
+      frame.hidden = !frame.hidden;
+      btn.textContent = frame.hidden ? 'View HTML' : 'Hide HTML';
+      btn.setAttribute('aria-expanded', String(!frame.hidden));
+    });
+  });
+</script>

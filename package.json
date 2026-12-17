@@ -6,24 +6,24 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "postbuild": "pagefind --site dist",
+    "predev": "astro build && pagefind --site dist --output-path public/pagefind"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.10",
-    "@astrojs/react": "^4.4.2",
-    "@astrojs/sitemap": "^3.6.0",
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
     "@react-three/drei": "^10.7.6",
     "@react-three/fiber": "^9.4.0",
-    "@tailwindcss/vite": "^4.1.17",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
-    "astro": "^5.15.5",
-    "katex": "^0.17.0",
+    "astro": "^7.5.2",
+    "katex": "^0.19.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "rehype-katex": "^7.0.1",
-    "remark-math": "^6.0.0",
-    "tailwindcss": "^4.1.17",
     "three": "^0.181.1"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   }
 }

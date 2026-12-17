@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { reflection, adenDoc } from '../../data/site';
+import DocCard from '../../components/DocCard.astro';
+---
+
+<BaseLayout title="Huffman Compression | ADEN Project" description="This project implements Huffman coding to generate prefix-free, variable-length codes based on the frequency of symbols in a given input.">
+    <h1>Huffman Compression</h1>
+
+    {/* DESCRIPTION */}
+    <section id="description">
+      <h2>Project Description</h2>
+
+      <p>
+        This project implements Huffman coding to generate prefix-free, variable-length codes based on the frequency of symbols in a given input.
+        It supports both encoding and decoding, with validation tests to ensure the original data can be perfectly reconstructed.
+      </p>
+    </section>
+
+    {/* PHASES */}
+    <section id="phases">
+      <h2>Project Phases</h2>
+
+      <ol>
+        <li>Analyzing symbol frequencies in the input text</li>
+        <li>Building the Huffman tree from those frequencies</li>
+        <li>Generating prefix codes from the tree structure</li>
+        <li>Implementing the encoding pipeline</li>
+        <li>Decoding encoded data and verifying correctness</li>
+        <li>Evaluating overall compression performance</li>
+      </ol>
+    </section>
+
+    {/* ANALYSIS */}
+    <section id="analysis">
+      <h2>Summary of Analysis</h2>
+
+      <p>
+        Huffman compression performed consistently well across all tested files, with results largely influenced by how closely the frequency model matched the input text.
+      </p>
+
+      <p>
+        Across experiments, the average compression ratio was about 0.614, with a standard deviation of 0.047.
+      </p>
+
+      <p>
+        The best results were seen when each file was compressed using its own frequency distribution—for example, texts like “War and Peace” and “The Cat in the Hat” produced especially strong compression.
+      </p>
+
+      <p>
+        Even when using cross-file frequency models, performance remained solid overall, which suggests that natural language tends to share similar statistical patterns across different sources.
+      </p>
+
+      <p>
+        If a single universal model is chosen, the frequency distribution from “War and Peace” performed the most reliably, producing an average compression ratio of around 0.60.
+      </p>
+
+      <DocCard
+        title="Huffman Analysis Report"
+        {...adenDoc('Arnav Krishnan - HuffComp - Analysis', 'Arnav Krishnan - HuffComp - Analysis/ArnavKrishnanHuffCompAnalysis.html')}
+      />
+    </section>
+
+    {/* KEY LEARNINGS */}
+    <section id="learnings">
+      <h2>Key Learnings</h2>
+
+      <ul>
+        <li>Compression performance is strongly influenced by symbol frequency distributions (This is pretty fundamental).</li>
+        <li>Huffman coding translates statistical patterns into efficient prefix-free representations. </li>
+        <li>Natural language tends to preserve consistent redundancy across different texts. </li>
+        <li>Frequency models from one domain can still generalize reasonably well to others. (i.e., one huffman compression will often work moderately ok for another file).</li>
+      </ul>
+
+      <DocCard
+        title="Huffman Reflection"
+        {...reflection('Reflection - HuffmanCompression 1')}
+      />
+    </section>
+</BaseLayout>

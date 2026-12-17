@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { reflection } from '../../data/site';
+import Hub from '../../components/Hub.astro';
+import DocCard from '../../components/DocCard.astro';
+
+const reflections = [
+  {
+    title: 'Expression Evaluator',
+    ...reflection('Reflection -  ExpressionEvaluator')
+  },
+  {
+    title: 'Huffman Compression',
+    ...reflection('Reflection - HuffmanCompression 1')
+  },
+  {
+    title: 'File I/O & Benchmarking',
+    ...reflection('Reflection - FileIO Benchmarking and RegEx')
+  },
+  {
+    title: 'Elevator #1',
+    ...reflection('Elevator Reflection 1')
+  },
+  {
+    title: 'Elevator Weekly #2',
+    ...reflection('Elevator Weekly Reflection 2')
+  },
+  {
+    title: 'Elevator Weekly #3',
+    ...reflection('Elevator Weekly Reflection 3')
+  },
+  {
+    title: 'Elevator Weekly #4',
+    ...reflection('Elevator Weekly Reflection 4')
+  },
+  {
+    title: 'RSLK Line Sensor',
+    ...reflection('Reflection -  RSLK Line Sensor')
+  },
+  {
+    title: 'RSLK SysTick & Interrupts',
+    ...reflection('Reflection -  RSLK - SysTick and Interrupts')
+  },
+  {
+    title: 'RSLK FSM',
+    ...reflection('Reflection -  RSLK - Finite State Machines')
+  },
+  {
+    title: 'Working at a Bit Level',
+    ...reflection('Reflection -  Working at a bit level')
+  },
+  {
+    title: 'Maze Search',
+    ...reflection('Maze Search')
+  },
+  {
+    title: 'Integer Convert',
+    ...reflection('Reflection -  Integer Convert')
+  }
+];
+---
+
+<BaseLayout title="ADEN Course | Digital Portfolio" description="ADEN is an advanced computer science course that builds on AP Computer Science A by focusing on how software systems are designed, optimized, and applied to real-world problems.">
+    <h1>ADEN</h1>
+
+    <p>
+  ADEN is an advanced computer science course that builds on AP Computer Science A by focusing on how software systems are designed, optimized, and applied to real-world problems. In the course, we go beyond basic programming to work with data structures, embedded systems, performance analysis, and hardware interaction. ADEN, taught by Mr. Scott Murray, is a loose acronym for Advanced Data Structures, Embedded Systems, and Networking. 
+</p>
+
+<p>
+  Throughout the course, my classmates and I designed and evaluated solutions using advanced data structures such as queues, trees, maps, hashes, and graphs. A major emphasis is placed on performance trade-offs, testing and validation, benchmarking, and writing reliable code (enforced by Mr. Murray's AnalyzeCode), as well as revision history tracking with Git.
+</p>
+
+<p>
+  With the (TI-)RSLK robots, my classmates and I worked with hardware-level programming including sensors, motors, finite state machines ("FSMs"), interrupts, and timing systems.
+</p>
+
+<p>
+  Having completed ADEN, I am now able to build and evaluate complex software systems, collaborate effectively in development teams, and understand how software interacts with hardware and performance constraints in real applications.
+</p>
+
+    <Hub />
+
+    <section>
+      <h2>
+        Reflections (embedded HTML, PDF downloadable)
+      </h2>
+
+      <p class="muted">
+        Click "View HTML" to expand a reflection. Use "Download PDF" to open or download the PDF version.
+      </p>
+
+      <div>
+        {reflections.map((r) => (
+          <DocCard {...r} />
+        ))}
+      </div>
+    </section>
+</BaseLayout>

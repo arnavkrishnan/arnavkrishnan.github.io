@@ -1,45 +1,40 @@
 ---
 import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
+import SubHeader from '../components/SubHeader.astro';
+import '../styles/site.css';
 
-const { title, base } = Astro.props;
-const currentPath = Astro.url.pathname;
+// description: one or two sentences, shown in search results and link previews.
+// image: preview picture for shared links (defaults to the homepage photo).
+// searchable: false keeps a page out of the site search.
+const { title, description, image = '/images/me.jpg', searchable = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
 ---
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.png`} />
     <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Arnav Krishnan" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <header>
-      <Navbar base={base} currentPath={currentPath} />
+      <Navbar />
+      <SubHeader />
     </header>
-
-    <main>
+    <main class="page" data-pagefind-body={searchable ? '' : undefined}>
       <slot />
     </main>
-
-    <footer>
-      <Footer />
-    </footer>
-
-    <script type="text/javascript">
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.toggle-btn');
-        if (!btn) return;
-
-        const targetId = btn.dataset.target;
-        const panel = document.getElementById(targetId);
-        if (!panel) return;
-
-        const isOpen = panel.style.display === 'block';
-
-        panel.style.display = isOpen ? 'none' : 'block';
-        btn.textContent = isOpen ? 'View HTML' : 'Hide HTML';
-        btn.setAttribute('aria-expanded', String(!isOpen));
-      });
-    </script>
+    <Footer />
   </body>
 </html>

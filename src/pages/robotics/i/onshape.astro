@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Carousel from '../../../components/Carousel.astro';
+
+const screenshots = [1, 2, 3, 4, 5, 6].map((n) => ({
+  src: `/certificates/cad-for-robotics/${n}.png`,
+  alt: `CAD for Robotics Screenshot ${n}`,
+}));
+---
+
+<BaseLayout title="Onshape Certifications" description="Onshape is a cloud-based CAD (Computer-Aided Design) platform that enables collaborative 3D modeling and design.">
+  <h1>Onshape Certifications</h1>
+  
+  <section>
+    <h2>About This Certification</h2>
+    <p>
+      Onshape is a cloud-based CAD (Computer-Aided Design) platform that enables collaborative 3D modeling and design. 
+      The CAD Basics certification demonstrates proficiency in fundamental CAD concepts and skills essential for 
+      engineering and robotics design work. I also completed the CAD for robotics training pathway. This taught me about how CAD is used in real-world engineering / robotics applications.
+      However, I am unable to show the documents for that course at this time due to limitations regarding the display of .docx files on webpages.
+    </p>
+    <p>
+      Through these 2 certifications (Basics and for Robotics), I was able to gain practice and learning in creating 3D models, assemblies, and technical drawings. 
+      The coursework of both pathways covered key topics including sketching, part modeling, assembly constraints, and design documentation. 
+    </p>
+    <p>
+      CAD for Robotics additionally covered specialized topics such as manufacturing considerations, custom component creation, 
+      design communication, collaboration workflows, and drivetrain assembly—all essential skills for competitive robotics 
+      and real-world engineering applications.
+    </p>
+  </section>
+
+  <section>
+    <h2>CAD Basics Certificate</h2>
+    <figure class="figure">
+      <img src="/certificates/onshape.png" alt="Onshape CAD Basics Certificate" />
+      <figcaption>
+        Onshape CAD Basics Certification
+      </figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>CAD for Robotics Coursework</h2>
+    <p>Selected screenshots from the Onshape CAD for Robotics training pathway:</p>
+
+    <Carousel items={screenshots} />
+  </section>
+</BaseLayout>

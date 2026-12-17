@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Search" description="Search Arnav Krishnan's site." searchable={false}>
+  <h1>Search</h1>
+  <form id="search-form" role="search">
+    <input id="search-input" type="search" name="q" placeholder="Search the site" size="40" autofocus />
+    <button type="submit" class="btn">Search</button>
+  </form>
+  <p id="search-status" class="muted"></p>
+  <ol id="search-results"></ol>
+</BaseLayout>
+
+<!-- Inline so the bundler leaves this import alone: the index is a plain file in the built site. -->
+<script is:inline>
+  window.loadSearchIndex = () => import('/pagefind/pagefind.js');
+</script>
+
+<script>
+  // The index is generated from the built site by Pagefind (npm run build).
+  type Result = { url: string; meta: { title: string }; excerpt: string };
+
+  const form = document.getElementById('search-form') as HTMLFormElement;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const status = document.getElementById('search-status')!;
+  const list = document.getElementById('search-results')!;
+
+  const load = () => (window as any).loadSearchIndex();
+
+  async function run(query: string) {
+    list.replaceChildren();
+    if (!query.trim()) return (status.textContent = '');
+    let pagefind;
+    try {
+      pagefind = await load();
+    } catch {
+      return (status.textContent = 'Search index not built yet (run npm run build).');
+    }
+    const found = await pagefind.search(query);
+    const results: Result[] = await Promise.all(found.results.slice(0, 20).map((r: any) => r.data()));
+    status.textContent = `${found.results.length} result${found.results.length === 1 ? '' : 's'}`;
+    for (const r of results) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = r.url;
+      a.textContent = r.meta.title;
+      const p = document.createElement('p');
+      p.innerHTML = r.excerpt; // Pagefind's excerpt: page text with <mark> around matches
+      li.append(a, p);
+      list.append(li);
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', `?q=${encodeURIComponent(input.value)}`);
+    run(input.value);
+  });
+
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) {
+    input.value = q;
+    run(q);
+  }
+</script>

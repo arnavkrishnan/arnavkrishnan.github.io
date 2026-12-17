@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Carousel from '../../../components/Carousel.astro';
+import ShaftModels from '../../../components/ShaftModels.jsx';
+
+const videos = [1, 2, 3].map((n) => ({ src: `/videos/TB_vid_${n}.mp4` }));
+---
+
+<BaseLayout title="Test Board" description="Design a gearbox to lift as large a mass as possible, while ensuring the motor operates at maximum power output.">
+  <h1>Test Board</h1>
+  <h2 class="subtitle">
+    Design a gearbox to lift as large a mass as possible, while ensuring the motor operates at maximum power output.
+  </h2>
+
+  <Carousel video items={videos} />
+
+  <p>
+    Lathed both hex shafts. For both of them, we printed out a 1:1 diagram on paper to help us ensure we were working correctly. Also for both of them, we cut them slightly short with the bandsaw, but were able to adjust our measurements 'on the fly', such that the shafts still worked fine. Other than that, we had no problems. We spent a lot of time waiting to use the band saw, and the lathe (two were out of order at one point), so we weren't able to move past this task.
+  </p>
+
+  <div class="figure-row">
+    <figure class="figure">
+      <img src="/images/sprocket-shaft-drawing.png" alt="Sprocket shaft drawing" />
+      <figcaption>Sprocket shaft drawing</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="/images/wheel-shaft-drawing.png" alt="Wheel shaft drawing" />
+      <figcaption>Wheel shaft drawing</figcaption>
+    </figure>
+  </div>
+
+  <div class="mono-box">
+    <h2>Measurements (0.01 Added)</h2>
+    <ul>
+      <li>24 Sprocket Thickness: 0.765 in.</li>
+      <li>16 Sprocket Thickness: 0.385 in.</li>
+      <li>Throughbore Spline: 1.625 ± 0.003 in.</li>
+      <li>Board Thickness: 0.49 in.</li>
+      <li>Screw Height Tolerance: 0.2 in.</li>
+      <li>Lathe bit thickness: 0.05 in.</li>
+    </ul>
+    <p>
+      Total Length = 0.1 (Extra Material) + 0.05 (Slot) + 1.630 (Spline) + 0.05 (Slot) + 0.49 (Board) + 0.2 (Screw Height) + 0.05 (Slot) + 0.765 (24T) + 0.05 (Slot) + 0.1 (Extra Material) = 3.485 → 3 1/2 (added tolerance for bandsaw cut)
+    </p>
+    <p>Slots Distance from Face: 0.15, 1.83, 2.57, 3.385</p>
+    <p>
+      Wheel Shaft: 0.1 (Extra Material) + 0.05 (Slot) + 0.49 (Board) + 0.15 (Bearing Flanges) + 0.05 (Slot) + 0.2 (Screw Clearance) + 0.05 (Slot) + 1.43 (Wheel) + 0.1 (Adapters) + 0.05 (Slot) = 2 13/16
+    </p>
+  </div>
+
+  <ShaftModels client:visible />
+
+  <p>
+    I really enjoyed working with Elliot this week. He is very knowledgeable in CAD and machining, and knows a lot of tips and tricks that he showed me (for example, you can leave the lathe on while applying cutting fluid - it does it for you). I learned a ton from working with him, and enjoyed it in the process. We moved fast (but not too fast!) to complete lathing our parts and I think we should have no problems mounting the wheel to the gearbox and attaching the chain.
+  </p> 
+</BaseLayout>

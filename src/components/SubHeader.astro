@@ -1,0 +1,28 @@
+---
+// Under the menu bar on every page below a top-level section:
+// "Robotics › Robotics I › Minibot" on the left, "← Test Board" on the right.
+import { locate } from '../data/site';
+
+const found = locate(Astro.url.pathname.replace(/\/$/, ''));
+const show = found && found.trail.length > 1;
+const current = found?.trail.at(-1);
+const items = found?.section?.items ?? [];
+const i = items.findIndex((p) => p === current);
+const previous = items[i - 1];
+const next = items[i + 1];
+---
+{show && (
+  <>
+    <nav class="subnav">
+      <span>
+        {found.trail.slice(0, -1).map((p) => <>{p.noPage ? p.title : <a href={p.href}>{p.title}</a>} › </>)}
+        <span class="here">{current!.title}</span>
+      </span>
+      <span class="steps">
+        {previous && <a href={previous.href}>← {previous.title}</a>}
+        {next && <a href={next.href}>{next.title} →</a>}
+      </span>
+    </nav>
+    <hr />
+  </>
+)}

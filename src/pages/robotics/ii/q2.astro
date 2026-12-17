@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DocCard from '../../../components/DocCard.astro';
+
+const weeks = [
+  {
+    slug: 'week-of-oct-12',
+    name: 'Cone Grabber Prototype',
+    week: 'Week of October 12',
+    lead: null,
+    summary: [
+      "We worked on our prototype for picking and placing the cone. The cone has a small hole at the top that lends itself to being grabbed with a claw. However, what I learned during our prototyping rotation is that those mechanisms are often suboptimal, because they require a high level of precision. The PVC pipe from that rotation is \"isomorphic\" to the cone: in certain orientations, namely on its side, the hole at the top is practically impossible to use.",
+      "Instead, we opted for a design I have seen used repeatedly: squishy wheels! When rotated so the parts touching the cone move up, the wheels can pick up the cone from ANY orientation: from the top, simply lowering onto the vertex, and on its side, from the edge where the base meets the side. It is highly effective! I also applied lessons from last time. Most importantly: use enough hot glue to secure the parts! Our last prototype essentially fell apart while running. We chose gray wheels because they have the smallest radius and are quite squishy, allowing us to squeeze the cone more."
+    ],
+    images: []
+  },
+  {
+    slug: 'week-of-oct-26',
+    name: 'Shooter Turret Self-Test',
+    week: 'Week of October 26',
+    lead: null,
+    summary: [
+      "This week, I worked on the robot code, getting acquainted with the GitHub and beginning to work on runTests(). The first changes I made were relatively small, cleaning up old bits of code like an old DogLog tunable and unused imports.",
+      "My main contribution is the new runTests() in ShooterTurret, an automated self-test that checks that the turret's CANcoder (an absolute, external encoder) matches the motor's internal rotor sensor. It first records both sensors' positions, converted to mechanism rotations. It then moves the turret by 90 degrees and calculates how far each sensor says the turret traveled. It checks that the CANcoder saw more than 0.05 rotations, so the turret actually moved, and that the two travel amounts differ by less than the angle tolerance. It logs both deltas and a pass/fail result to DogLog. Finally, it stops the motor, regardless of whether the test passes, fails, or is interrupted."
+    ],
+    images: ['Commits for runTests() and the cleanup', 'Removing an old DogLog tunable', 'Removing an unused import']
+  },
+  {
+    slug: 'week-of-nov-2',
+    name: 'Learning the Codebase',
+    week: 'Week of November 2',
+    lead: null,
+    summary: [
+      "I tried to understand the codebase before beginning with the code. This is especially important since another code task is cleaning up the robot code, and if I wrote code without understanding the codebase, I would worsen the issue. There was a significant amount of code to get familiar with (in fact, I still don't understand all of it). It is more useful to understand the parts you are trying to change than to try to understand the entire codebase before making progress.",
+      "The hardest part was getting familiar with the codebase; once I had a good grasp of how the code worked, the implementation was fairly straightforward. It follows a very logical sequence: get the position of the motor, run the actual test (a rotation), check whether the internal and external encoders agree, log the result to DogLog, and then clean up (stopping the motor no matter the result). This is just one subtask in the larger self-testing goal. A teammate already implemented basic testing for RollerFloor that still needs to be checked, so that seems like a logical next step."
+    ],
+    images: ['The runTests() self-test']
+  },
+  {
+    slug: 'week-of-nov-16',
+    name: 'Self-Testing and Eagle Eye',
+    week: 'Week of November 16',
+    lead: null,
+    summary: [
+      "We checked how Team 254 checks their robot before matches. In their 2017 code, each subsystem has a checkSystem() method that drives the motors by voltage, then compares the RPM and current against values they measured during ground testing. Their 2019 code replaces the per-subsystem checks with one generic motor check and relies on soft limits to keep motion safe. This seemed simpler, so we will use it as a starting point.",
+      "We have a 3-level test plan: (1) basic checks on all CAN devices: isConnected(), and whether the internal and external encoders agree; (2) open-loop checks on all motors: give a voltage, and check current and RPM after a delay (4 s for wheels, 0.5 s for arms); (3) closed-loop checks on arms and other position subsystems: give a position and confirm the encoder reaches it within a tolerance and time limit. I also continued work on the shooter hood self-test, which compares the two encoders and logs the result to DogLog.",
+      "At a high level, Eagle Eye is an in-house replacement for PhotonVision. PhotonVision works like this: the camera sends frames through Linux and WPILib, frames cross from Java into C++ for tag detection, and results are published over NetworkTables to the roboRIO. Its main issue is that it's overgeneralized: it supports every camera, but we only need two. It also has language overhead, since Java has a time cost each time it calls C++. Heavy vision traffic can cause NetworkTables to fail, so we will likely use UDP. UDP guarantees basically nothing about delivery, but it is very quick, and if we miss some information, we'll get new info from the camera milliseconds later."
+    ],
+    images: ['Notes on Team 254\'s system checks', 'Self-test plan notes', 'PhotonVision and Limelight comparison']
+  },
+  {
+    slug: 'week-of-nov-30',
+    name: 'Test Plan and Vision Requirements',
+    week: 'Week of November 30',
+    lead: null,
+    summary: [
+      "This week we filled out the self-test plan in more detail. Tests start with a button on the Elastic dashboard, and if any level fails, testing stops there. The first level, basic tests, runs on all CAN devices. First we call isConnected() to make sure the device is actually on the CAN bus. Then we call getStickyFaultField(), which returns 0 if there are no faults; otherwise the device has logged a fault, like a hardware fault, high temperature, or undervoltage. The last basic test checks that the motor's built-in encoder and the external encoder have the same value.",
+      "The second level is open-loop testing on all motors. We command a voltage, read the current draw, then read the RPM after a delay (4 s for wheels, 0.5 s for arms), and the test passes if the readings fall within a range we define. For mechanisms with more than one motor, we check that their speed and current are within some delta of each other. The third level is closed-loop testing on arms and positional subsystems: we command a position and check that the encoder reaches it within a small tolerance before a time limit. Human-checked tests (like asking someone to confirm the hood is in the right position) are out of scope for now.",
+      "For Eagle Eye, we worked on the first draft of the technical requirements. PhotonVision tries to support every team and camera across Windows, macOS, x86 mini-PCs, and ARM boards, so it has significant compromises, like running on the JVM and making multiple JNI memory copies. For performance, we set targets of 100–120 fps at 1280×800 and no more than 15 ms of latency from camera to SystemCore. For accuracy, 1–2 cm of distance error and 2–8 cm of final pose error. We also want 360° vision using four cameras. To save processing time, we can crop each image down to a 100 px border around the detected tags."
+    ],
+    images: ['Three-level self-test plan', 'Draft of the Eagle Eye technical overview']
+  },
+  {
+    slug: 'week-of-dec-7',
+    name: 'EagleVision and Eagle Testing',
+    week: 'Week of December 7',
+    lead: null,
+    summary: [
+      "We kept revising the EagleVision draft. The main change is that we now crop to a 50 px border around each detected tag (previously 100 px). We also plan to measure performance on the Rubik Pi 3 and SystemCore, since that is probably what we will be using. Switching from the NAPA detector to ArUco under 1.5 meters is no longer a main requirement, and dropping the frame rate in fast turns is a later, more technical implementation. We have also started a proof of concept in Colab, which is in progress.",
+      "The self-test plan we laid out was approved this week, so we can begin implementing a proof of concept. If any level fails, testing stops there, so that we don't run tests on something already broken (which might cause damage). The proof of concept is on the main bot and has 2 parts: setting up a completely new robot code project, and implementing levels 1 and 2 for one mechanism, the main bot kicker. Level 3 can wait because it is only for positional systems. After winter break, we will continue working on the implementation."
+    ],
+    images: ['Self-test plan with the human-checked tests marked out of scope', 'Revised technical requirements', 'AprilTag detection timing results from Colab']
+  }
+];
+---
+
+<BaseLayout title="Robotics II | Quarter 2" description="This quarter, I worked mostly on robot self-tests and on planning an in-house replacement for PhotonVision.">
+    <h1>Robotics II: Quarter 2</h1>
+
+
+    <ul class="btn-row">
+      {weeks.map((w) => <li><a href={`#${w.slug}`} class="btn">{w.name}</a></li>)}
+    </ul>
+
+    <section id="reflection">
+      <h2>Overall Reflection</h2>
+      <ul>
+        <li>After one week on the cone-grabber prototype, I moved to the code team, like I planned in Quarter 1.</li>
+        <li>I wrote a self-test for the shooter turret that checks its CANcoder against the motor's rotor sensor.</li>
+        <li>We planned a three-level self-test system for the whole robot, based on Team 254's checks. The plan was approved in December.</li>
+        <li>I started on Eagle Eye (now EagleVision), our own vision system to replace PhotonVision. So far: research, a requirements draft, and a proof of concept in Colab.</li>
+        <li>Lesson: understand the part of the codebase you're changing first. Writing the test was the easy part.</li>
+        <li>Next: implement levels 1 and 2 of the self-test on the kicker after winter break.</li>
+      </ul>
+    </section>
+
+    {weeks.map((w, i) => (
+      <section id={w.slug}>
+        <h2>{i + 1}. {w.name}</h2>
+        <p class="muted">
+          {w.week}{w.lead ? ` · Lead: ${w.lead}` : ''}
+        </p>
+
+        {w.summary.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        {w.images.length > 0 && (
+          <div class="gallery">
+            {w.images.map((caption, k) => (
+              <figure>
+                <a href={`/images/robotics-ii/q2/${w.slug}/${k + 1}.jpg`} target="_blank" rel="noopener">
+                  <img
+                    src={`/images/robotics-ii/q2/${w.slug}/${k + 1}.jpg`}
+                    alt={caption}
+                    loading="lazy"
+                  />
+                </a>
+                <figcaption>{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        <DocCard
+          title={`Weekly Report: ${w.name} (${w.week})`}
+          pdfHref={`/documents/robotics-ii/q2/${w.slug}.pdf`}
+        />
+      </section>
+    ))}
+</BaseLayout>

@@ -1,31 +1,23 @@
 ---
-const { base, currentPath } = Astro.props;
+// Menu bar: Home plus one menu per top-level section. Hover (or tab) to open.
+import { site } from '../data/site';
+import Menu from '../components/Menu.astro';
 
-function isActive(path: string) {
-  return currentPath === `${base}${path}` ? 'font-weight: bold; text-decoration: underline;' : '';
-}
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const inside = (href: string) => path === href || path.startsWith(href + '/');
 ---
-<nav>
-  <a href={`${base}/`} style={isActive('/')}>Home</a>
-  <span style="margin-left: 0.5rem; font-weight:700;">Robotics:</span>
-  <a href={`${base}/robotics-course`} style={isActive('/robotics-course')}>Course</a>
-  <a href={`${base}/projects/robotics`} style={isActive('/projects/robotics')}>Projects</a>
-  <a href={`${base}/certifications`} style={isActive('/certifications')}>Certifications</a>
-  <a href={`${base}/robotics-ii`} style={isActive('/robotics-ii')}>Robotics II</a>
-
-  <span style="margin-left: 0.5rem; font-weight:700;">ADEN:</span>
-  <a href={`${base}/aden-course`} style={isActive('/aden-course')}>Course</a>
-  <a href={`${base}/projects/aden`} style={isActive('/projects/aden')}>Projects</a>
+<nav class="menubar">
+  <a href="/" class:list={['top', { active: path === '/' }]}>Home</a>
+  {site.map((p) => (
+    <div class="menu">
+      {p.noPage ? (
+        <span tabindex="0" class:list={['top', { active: inside(p.href) }]}>{p.title}</span>
+      ) : (
+        <a href={p.href} class:list={['top', { active: inside(p.href) }]}>{p.title}</a>
+      )}
+      <Menu page={p} />
+    </div>
+  ))}
+  <a href="/search" class:list={['top', { active: path === '/search' }]}>Search</a>
 </nav>
 <hr />
-
-<style>
-  nav a {
-    color: inherit;
-    text-decoration: none;
-    margin-right: 1rem;
-  }
-  nav a:hover {
-    text-decoration: underline;
-  }
-</style>

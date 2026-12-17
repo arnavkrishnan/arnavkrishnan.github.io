@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { reflection } from '../../data/site';
+import DocCard from '../../components/DocCard.astro';
+
+---
+
+<BaseLayout title="Expression Evaluator | ADEN Project" description="This project is an expression parser and evaluator that takes standard infix arithmetic expressions and computes them while respecting operator precedence and parentheses.">
+    <h1>Expression Evaluator</h1>
+
+    {/* DESCRIPTION */}
+    <section>
+      <p>
+        This project is an expression parser and evaluator that takes standard infix arithmetic expressions and computes them while respecting operator precedence and parentheses.
+        It’s built around a two-stack approach, allowing the expression to be evaluated step by step while also checking for invalid or malformed input along the way.
+      </p>
+    </section>
+
+    {/* PHASES */}
+    <section id="phases">
+      <h2>Project Phases</h2>
+      <ol>
+        <li>Start by defining how expressions are structured and how they should be broken into tokens.</li>
+        <li>Build a stack-based evaluation system that correctly handles operator precedence.</li>
+        <li>Extend the system to support parentheses and nested expressions.</li>
+        <li>Add validation to catch common errors like missing values, invalid operators, and mismatched parentheses.</li>
+        <li>Introduce support for implicit multiplication and proper handling of negative numbers.</li>
+        <li>Handle runtime errors such as division by zero.</li>
+      </ol>
+    </section>
+
+    {/* ANALYSIS */}
+    <section id="analysis">
+      <h2>Summary of Key Learnings</h2>
+      <p>
+        The evaluator processes expressions in linear time using a stack-based approach. 
+        Personally, it was quite nice to see how different data types can be applied to speed up, or make possible, solving a certain problem. This is a main idea in ADEN but this was the first time I really saw that.
+      </p>
+    </section>
+
+    {/* REFLECTIONS */}
+    <section id="reflections">
+      <h2>Reflections</h2>
+
+      <DocCard
+        title="Expression Evaluator Reflection"
+        {...reflection('Reflection -  ExpressionEvaluator')}
+      />
+    </section>
+</BaseLayout>
