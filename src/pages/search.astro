@@ -25,21 +25,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   const status = document.getElementById('search-status')!;
   const list = document.getElementById('search-results')!;
 
-  const load = () => (window as any).loadSearchIndex();
+  // Start loading the index as soon as the page opens, so it's ready before the first search.
+  const ready = (window as any).loadSearchIndex().then(async (pf: any) => {
+    await pf.init();
+    return pf;
+  });
+  ready.catch(() => {});
+  // Fetch the index pieces for what's being typed, before Search is pressed.
+  input.addEventListener('input', () => ready.then((pf: any) => pf.preload(input.value)).catch(() => {}));
 
   async function run(query: string) {
     list.replaceChildren();
     if (!query.trim()) return (status.textContent = '');
-    const start = performance.now();
     let pagefind;
     try {
-      pagefind = await load();
+      pagefind = await ready;
     } catch {
       return (status.textContent = 'Search index not built yet (run npm run build).');
     }
+    const start = performance.now(); // times the search itself, like Google's old count
     const found = await pagefind.search(query);
+    const seconds = ((performance.now() - start) / 1000).toFixed(3);
     const results: Result[] = await Promise.all(found.results.slice(0, 20).map((r: any) => r.data()));
-    const seconds = ((performance.now() - start) / 1000).toFixed(2);
     status.textContent = `${found.results.length} result${found.results.length === 1 ? '' : 's'} (${seconds} seconds)`;
     for (const r of results) {
       const li = document.createElement('li');
