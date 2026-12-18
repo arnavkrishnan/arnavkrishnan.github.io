@@ -18,7 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <script>
   // The index is generated from the built site by Pagefind (npm run build).
-  type Result = { url: string; meta: { title: string }; excerpt: string };
+  type Result = { url: string; meta: { title: string; section?: string }; excerpt: string };
 
   const form = document.getElementById('search-form') as HTMLFormElement;
   const input = document.getElementById('search-input') as HTMLInputElement;
@@ -30,6 +30,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   async function run(query: string) {
     list.replaceChildren();
     if (!query.trim()) return (status.textContent = '');
+    const start = performance.now();
     let pagefind;
     try {
       pagefind = await load();
@@ -38,7 +39,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
     const found = await pagefind.search(query);
     const results: Result[] = await Promise.all(found.results.slice(0, 20).map((r: any) => r.data()));
-    status.textContent = `${found.results.length} result${found.results.length === 1 ? '' : 's'}`;
+    const seconds = ((performance.now() - start) / 1000).toFixed(2);
+    status.textContent = `${found.results.length} result${found.results.length === 1 ? '' : 's'} (${seconds} seconds)`;
     for (const r of results) {
       const li = document.createElement('li');
       const a = document.createElement('a');
@@ -46,6 +48,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       a.textContent = r.meta.title;
       const p = document.createElement('p');
       p.innerHTML = r.excerpt; // Pagefind's excerpt: page text with <mark> around matches
+      if (r.meta.section) {
+        const where = document.createElement('div');
+        where.className = 'muted';
+        where.textContent = r.meta.section;
+        li.append(where);
+      }
       li.append(a, p);
       list.append(li);
     }

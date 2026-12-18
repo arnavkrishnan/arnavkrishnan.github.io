@@ -264,3 +264,27 @@ figure {
   text-align: center;
   padding: 2rem 0;
 }
+
+/* Redirect prompt (Navbar): a box with its title set into the border. */
+#leave {
+  padding: 0 5px 5px 0; /* room for the shadow */
+  border: none;
+  background: none;
+}
+#leave::backdrop {
+  background: none;
+}
+#leave fieldset {
+  margin: 0;
+  padding: 0.25rem 1.25rem 1rem;
+  border: 3px solid #000;
+  background: #fff;
+  box-shadow: 4px 4px 4px #888;
+}
+#leave legend {
+  padding: 0;
+  font-weight: bold;
+}
+#leave .btn-row {
+  margin: 1rem 0 0;
+}

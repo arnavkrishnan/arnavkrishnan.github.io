@@ -2,6 +2,7 @@
 import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
 import SubHeader from '../components/SubHeader.astro';
+import { locate } from '../data/site';
 import '../styles/site.css';
 
 // description: one or two sentences, shown in search results and link previews.
@@ -10,6 +11,8 @@ import '../styles/site.css';
 const { title, description, image = '/images/me.jpg', searchable = true } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
+// "Robotics › Robotics II", shown above this page's title in search results.
+const section = locate(Astro.url.pathname.replace(/\/$/, ''))?.trail.slice(0, -1).map((p) => p.title).join(' › ');
 ---
 <html lang="en">
   <head>
@@ -32,7 +35,7 @@ const imageUrl = new URL(image, Astro.site);
       <Navbar />
       <SubHeader />
     </header>
-    <main class="page" data-pagefind-body={searchable ? '' : undefined}>
+    <main class="page" data-pagefind-body={searchable ? '' : undefined} data-pagefind-meta={section ? `section:${section}` : undefined}>
       <slot />
     </main>
     <Footer />

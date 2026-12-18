@@ -18,6 +18,39 @@ const inside = (href: string) => path === href || path.startsWith(href + '/');
       <Menu page={p} />
     </div>
   ))}
+  <a href="https://arnavkrishnan.github.io/series-test/" class="top" data-confirm>series-test</a>
+  <a href="https://arnavkrishnan.github.io/trig-speedtest/" class="top" data-confirm>trig-speedtest</a>
   <a href="/search" class:list={['top', { active: path === '/search' }]}>Search</a>
 </nav>
 <hr />
+
+<!-- Asks before leaving for another site; links still work without JavaScript. -->
+<dialog id="leave">
+  <fieldset>
+    <legend>Redirecting</legend>
+    <p>You are being redirected to <span id="leave-name"></span>.</p>
+    <div class="btn-row">
+      <button id="leave-go" class="btn">Continue</button>
+      <button id="leave-stay" class="btn">Go back</button>
+    </div>
+  </fieldset>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('leave') as HTMLDialogElement;
+  const name = document.getElementById('leave-name')!;
+  let target = '';
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-confirm]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab/window: no prompt
+      e.preventDefault();
+      target = a.href;
+      name.textContent = a.textContent;
+      dialog.showModal();
+    })
+  );
+  document.getElementById('leave-go')!.addEventListener('click', () => (location.href = target));
+  document.getElementById('leave-stay')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close()); // click outside
+</script>

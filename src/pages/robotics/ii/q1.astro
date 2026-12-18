@@ -7,7 +7,7 @@ const rotations = [
     slug: 'assembly',
     name: 'Assembly',
     week: 'Week of August 17',
-    lead: 'Ethan',
+    lead: 5,
     summary: [
       "For today, I was with the Assembly group. We focused on the foundational aspects of assembly, such as maintenance techniques and hardware selection. We covered using Loctite as a thread-locker: since some screws do not have nuts on the end, and many of these are critical to the robot, they must be secured with Loctite. We covered the different grades: blue, the standard one we will be using for Robotics; green, which there is significantly less of, and is stronger; and red, which should essentially never be used. We learned that we cannot rely on the color of the label on the outside of the bottle. Although the word \"THREADLOCK\" appears to have a blue background, this is not indicative of the strength, nor color, of the Loctite.",
       "We also learned that standard oils, such as WD-40, should not be used as a primary lubricant. Instead, we use a grease (colloquially referred to as \"strawberry jam\") for the gears. Finally, we went over the batteries available to our team, distinguishing between competition and practice batteries, to prevent cell degradation and voltage drop, which is a significant concern come competition time.",
@@ -20,11 +20,11 @@ const rotations = [
     slug: 'cnc',
     name: 'CNC',
     week: 'Week of August 24',
-    lead: 'Farhan',
+    lead: 6,
     summary: [
       "I used our first class to set up the software the rest of the week would depend on, mainly Autodesk Fusion. It was very cool to see how a single program supported sketching, solid features, simulation, CAD, machine output, etc., and I initially felt a little in over my head with all the features available. The main challenge was a practical one: my Mac was already running low on storage, and Fusion used up 20 gigabytes.",
-      "On Wednesday, I moved from learning the interface to creating a part that could actually be manufactured, working with Farhan. The model is a flat, rectangular plate with softened outside corners, a large circular opening, two small circular holes, a rounded-rectangle opening, and a rounded-rectangle \"pocket\" that does not go all the way through. For me, the challenge was translating a visually simple plate into multiple machining decisions. A large opening and a rounded pocket, even if the same general square shape, have very different machining processes.",
-      "On Friday, our group connected the digital workflow to the physical CNC router. The stock was secured with clamps in a few places (which is very important!), and all 4 of us stayed close to the piece while it was cut. Farhan explained that while technically the CNC shouldn't need supervision, things will go wrong, things will break, and so it is very important to be there. The finished part broadly matches the Fusion model, but there is rough, chipped-looking material around parts of the large circular opening, even after I deburred it. I believe workholding vibration is the most likely cause, so in the future I will place the clamps near the cutting area and clamp them very tight."
+      "On Wednesday, I moved from learning the interface to creating a part that could actually be manufactured, working with ██████. The model is a flat, rectangular plate with softened outside corners, a large circular opening, two small circular holes, a rounded-rectangle opening, and a rounded-rectangle \"pocket\" that does not go all the way through. For me, the challenge was translating a visually simple plate into multiple machining decisions. A large opening and a rounded pocket, even if the same general square shape, have very different machining processes.",
+      "On Friday, our group connected the digital workflow to the physical CNC router. The stock was secured with clamps in a few places (which is very important!), and all 4 of us stayed close to the piece while it was cut. ██████ explained that while technically the CNC shouldn't need supervision, things will go wrong, things will break, and so it is very important to be there. The finished part broadly matches the Fusion model, but there is rough, chipped-looking material around parts of the large circular opening, even after I deburred it. I believe workholding vibration is the most likely cause, so in the future I will place the clamps near the cutting area and clamp them very tight."
     ],
     images: ['Plate modeled in Fusion', 'Toolpath simulation for the large opening', 'Cutting on the CNC router', 'Finished CNC-cut part']
   },
@@ -43,7 +43,7 @@ const rotations = [
     slug: 'prototyping',
     name: 'Prototyping',
     week: 'Week of September 8',
-    lead: 'Will',
+    lead: 4,
     summary: [
       "The goal for this week was to design a mechanism that could reliably grab and release an irregular object: a white PVC cross fitting. Most challenging is that depending on how it lands, it can present an entirely different profile to the mechanism: cross-shaped, T-shaped when on its side, or, worst of all, resting diagonally with no intuitive way to be picked up.",
       "My contribution was ideation and initial concept sketches. I started with a hook-style arm, but realized a hook would only work if the cross landed with an opening facing sideways, which was far too chance-dependent. I also designed a two-arm pinching idea, but it was a bit too convoluted. The idea we settled on was soft, compressive foam wheels spun by drills, spinning inward to squeeze the PVC cross and pull it in, similar to an intake on a competition robot.",
@@ -69,7 +69,7 @@ const rotations = [
     slug: 'cad',
     name: 'CAD',
     week: 'Week of September 21',
-    lead: 'Aner',
+    lead: 4,
     summary: [
       "We used the FRCDesign.org learning course, which focuses on tools that are relevant to FRC. I had some prior Onshape experience, so it was tempting to skip ahead to the modeling, but as I began, I realized my skills were far more rusty than I imagined.",
       "Our task was to CAD the course's example swerve drivetrain from scratch, matching each feature. I started with the tubes, using Tube Converter to add the holes, then imported 4 motors and used Fastened Mate to join them. For the belly pan, I cut out the corners with the mirror tool, added diagonal ribs with a linear pattern and a mirror over the center, and fastened the power distribution hub to it.",
@@ -81,7 +81,7 @@ const rotations = [
     slug: 'electrical',
     name: 'Electrical',
     week: 'Week of September 28',
-    lead: 'Ishika',
+    lead: 6,
     summary: [
       "We started with how power travels through the robot. Power starts at the 12 V battery, passes through the main breaker (the robot's main on/off switch), and enters the power distribution hub, which splits it into channels, each with its own fuse. A lower gauge number is a thicker wire that can carry more current, so the battery leads are the thickest wires on the robot. The radio connects the robot to the driver station and plugs into the RoboRIO over Ethernet, and the CAN wire is the yellow and green \"daisy chain,\" twisted so the electrical noise cancels out. Since it is a chain, one bad connection can propagate down it, affecting multiple devices (this ended up being quite important later...).",
       "For crimping, the terminal has two sets of wings: one grips the bare copper and the other grips the insulation. One challenge I faced is that I would put both on the insulation or both on the copper, which didn't work.",
@@ -115,7 +115,7 @@ const rotations = [
       <section id={r.slug}>
         <h2>{i + 1}. {r.name}</h2>
         <p class="muted">
-          {r.week}{r.lead ? ` · Lead: ${r.lead}` : ''}
+          {r.week}{r.lead ? ` · Lead: ${'█'.repeat(r.lead)}` : ''}
         </p>
 
         {r.summary.map((p) => (
