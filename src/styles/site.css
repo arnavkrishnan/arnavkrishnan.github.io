@@ -320,7 +320,7 @@ html.dark .portrait-wrap .light-only {
   margin: 1rem 0 0;
 }
 
-/* DARK MODE: html.dark is set from the saved choice or the device setting (BaseLayout). */
+/* DARK MODE: html.dark is set when chosen with the footer toggle (BaseLayout). */
 
 html.dark {
   color-scheme: dark;
