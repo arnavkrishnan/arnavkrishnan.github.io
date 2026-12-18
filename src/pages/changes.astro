@@ -1,0 +1,81 @@
+---
+// Every commit to this site, read from git at build time, like `git log --stat`.
+// Shows file names and line counts only, never the diffs themselves.
+import { execSync } from 'node:child_process';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const repo = 'https://github.com/arnavkrishnan/arnavkrishnan.github.io';
+
+type File = { path: string; added: number | null; removed: number | null };
+type Commit = { hash: string; date: string; message: string; files: File[] };
+
+const log = execSync("git log --numstat --date=short --format='%x00%h%x09%ad%x09%s'").toString();
+const commits: Commit[] = log
+  .split('\0')
+  .filter(Boolean)
+  .map((block) => {
+    const [head, ...lines] = block.trim().split('\n');
+    const [hash, date, message] = head.split('\t');
+    const files = lines.filter(Boolean).map((line) => {
+      const [a, r, path] = line.split('\t');
+      return { path, added: a === '-' ? null : Number(a), removed: r === '-' ? null : Number(r) };
+    });
+    return { hash, date, message, files };
+  });
+
+const sum = (files: File[], key: 'added' | 'removed') => files.reduce((n, f) => n + (f[key] ?? 0), 0);
+const width = (files: File[]) => Math.max(...files.map((f) => f.path.length), 0);
+---
+<BaseLayout title="Changes" description="Every change to this site, newest first." searchable={false}>
+  <h1>Changes</h1>
+
+  <div class="log">
+    {commits.map((c) => (
+      <details>
+        <summary><span class="graph">*</span> <a href={`${repo}/commit/${c.hash}`}>{c.hash}</a>{`  ${c.date}  ${c.message}  `}<span class="stat">{`(${c.files.length} file${c.files.length === 1 ? '' : 's'}, `}<span class="add">{`+${sum(c.files, 'added')}`}</span> <span class="del">{`−${sum(c.files, 'removed')}`}</span>)</span></summary>
+        {c.files.map((f) => (
+          <div class="line"><span class="graph">|</span>{`   ${f.path.padEnd(width(c.files))}  `}{f.added === null ? <span class="stat">binary</span> : <><span class="add">{`+${f.added}`}</span> <span class="del">{`−${f.removed}`}</span></>}</div>
+        ))}
+      </details>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .log {
+    font: 0.85rem/1.4 Menlo, Consolas, monospace;
+    overflow-x: auto;
+  }
+  summary,
+  .line {
+    white-space: pre;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .graph {
+    color: #b58900;
+  }
+  .stat {
+    color: #666;
+  }
+  .add {
+    color: #2a7a2a;
+  }
+  .del {
+    color: #b22;
+  }
+  :global(html.dark) .stat {
+    color: #999;
+  }
+  :global(html.dark) .add {
+    color: #6c6;
+  }
+  :global(html.dark) .del {
+    color: #e66;
+  }
+</style>

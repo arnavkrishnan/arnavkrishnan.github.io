@@ -29,6 +29,14 @@ const section = locate(Astro.url.pathname.replace(/\/$/, ''))?.trail.slice(0, -1
     <meta property="og:url" content={url} />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary" />
+    <!-- Dark mode before first paint: the saved choice, else the device setting. -->
+    <script is:inline>
+      {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      }
+    </script>
   </head>
   <body>
     <header>

@@ -187,6 +187,37 @@ figure {
   height: auto;
   border: 1px solid #ddd;
 }
+.portrait-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.portrait-ascii {
+  display: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #000;
+  font: 2.416px/2.416px Menlo, Consolas, monospace; /* 220 columns across the 320px photo */
+  cursor: default;
+}
+@media (hover: hover) {
+  .portrait-wrap:hover .portrait-ascii {
+    display: block;
+  }
+}
+@media (hover: none) {
+  .portrait-wrap.ascii .portrait-ascii {
+    display: block;
+  }
+}
+html:not(.dark) .portrait-wrap .dark-only,
+html.dark .portrait-wrap .light-only {
+  display: none;
+}
 
 .figure img {
   width: 100%;
@@ -287,4 +318,78 @@ figure {
 }
 #leave .btn-row {
   margin: 1rem 0 0;
+}
+
+/* DARK MODE: html.dark is set from the saved choice or the device setting (BaseLayout). */
+
+html.dark {
+  color-scheme: dark;
+  background: #111;
+  color: #ddd;
+}
+html.dark a {
+  color: #8ab4f8;
+}
+html.dark a:visited {
+  color: #c58af9;
+}
+html.dark .menubar a,
+html.dark .dropdown a,
+html.dark .subnav .here {
+  color: #ddd;
+}
+html.dark .subnav,
+html.dark .muted,
+html.dark .gallery figcaption {
+  color: #999;
+}
+html.dark .subtitle,
+html.dark .figure figcaption {
+  color: #aaa;
+}
+html.dark .dropdown,
+html.dark #leave fieldset {
+  background: #111;
+  border-color: #ddd;
+}
+html.dark #leave fieldset {
+  box-shadow: 4px 4px 4px #000;
+}
+html.dark .btn {
+  color: #ddd;
+  background-color: #333;
+  border-color: #888;
+}
+html.dark .mono-box {
+  background: #1c1c1c;
+}
+html.dark .portrait,
+html.dark .gallery img,
+html.dark .video,
+html.dark .portrait-ascii,
+html.dark .doc,
+html.dark iframe {
+  border-color: #444;
+}
+html.dark .portrait-ascii {
+  background: #111;
+  color: #ddd;
+}
+html.dark .doc-pdf {
+  color: #8ab4f8;
+}
+html.dark .frame {
+  background: #111;
+  border-color: #ddd;
+}
+html.dark .dot.active {
+  color: #ddd;
+}
+html.dark mark {
+  background: #665c00;
+  color: #fff;
+}
+html.theme-fade,
+html.theme-fade * {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }

@@ -33,6 +33,12 @@ try {
 
 <footer>
   <hr />
+  <p>
+    <a href="/changes">Changes</a>
+    •
+    <a href="#" id="theme-toggle">Dark mode</a>
+  </p>
+  <hr />
   <p>&copy; {year} Arnav Krishnan</p>
   <p>
     <a href={repo}>Source repository (git)</a>
@@ -48,3 +54,18 @@ try {
     </a>
   </p>
 </footer>
+
+<script>
+  const toggle = document.getElementById('theme-toggle')!;
+  const label = () => (toggle.textContent = document.documentElement.classList.contains('dark') ? 'Light mode' : 'Dark mode');
+  label();
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    // Fade the colors briefly, only when switching (not on page load).
+    document.documentElement.classList.add('theme-fade');
+    setTimeout(() => document.documentElement.classList.remove('theme-fade'), 400);
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    label();
+  });
+</script>

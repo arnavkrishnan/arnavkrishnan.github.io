@@ -1,11 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import portrait from '../data/portrait.txt?raw';
+import portraitDark from '../data/portrait-dark.txt?raw';
 ---
 <BaseLayout title="Arnav Krishnan" description="I am a student at Los Altos High School (class of 2028).">
   <h1>Arnav Krishnan</h1>
 
   <div class="photo-block">
-  <img src="/images/me.jpg" alt="Arnav Krishnan" class="portrait" />
+  <!-- Hover (or tap) swaps the photo for an ASCII version; see scripts/make-ascii.py. -->
+  <div class="portrait-wrap" onclick="this.classList.toggle('ascii')">
+    <img src="/images/me.jpg" alt="Arnav Krishnan" class="portrait" />
+    <pre class="portrait-ascii light-only" aria-hidden="true">{portrait}</pre>
+    <pre class="portrait-ascii dark-only" aria-hidden="true">{portraitDark}</pre>
+  </div>
   <p class="muted">
     Me in Hawaii, one of the many U.S. states in which I do not <a href="/images/Map.png" target="_blank" rel="noopener">reside</a>.
   </p>
@@ -17,7 +24,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </p>
 
   <h2>Contact</h2>
-  <p>Feel free to contact me via the methods below:</p>
+  <p>Feel free to contact me via the methods below. For my CV/resume, please email me.</p>
   <ul class="plain-list">
     <li>
       Email:
@@ -30,7 +37,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="https://github.com/arnavkrishnan" target="_blank" rel="noopener">github.com/arnavkrishnan</a>
     </li>
   </ul>
-  <p>For my CV/resume, please email me.</p>
 </BaseLayout>
 
 <script>
