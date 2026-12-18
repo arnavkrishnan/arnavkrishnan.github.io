@@ -53,4 +53,14 @@ const inside = (href: string) => path === href || path.startsWith(href + '/');
   document.getElementById('leave-go')!.addEventListener('click', () => (location.href = target));
   document.getElementById('leave-stay')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => e.target === dialog && dialog.close()); // click outside
+
+  // "/" anywhere (outside a text box) goes to the search box.
+  document.addEventListener('keydown', (e) => {
+    const typingInField = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]');
+    if (e.key !== '/' || typingInField || e.metaKey || e.ctrlKey || e.altKey || dialog.open) return;
+    e.preventDefault();
+    const box = document.getElementById('search-input');
+    if (box) box.focus();
+    else location.href = '/search';
+  });
 </script>

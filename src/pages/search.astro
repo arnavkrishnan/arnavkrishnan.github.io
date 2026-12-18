@@ -31,12 +31,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     return pf;
   });
   ready.catch(() => {});
-  // Fetch the index pieces for what's being typed, before Search is pressed.
-  input.addEventListener('input', () => ready.then((pf: any) => pf.preload(input.value)).catch(() => {}));
+  // Search as you type, after a short pause.
+  let typing: ReturnType<typeof setTimeout>;
+  input.addEventListener('input', () => {
+    clearTimeout(typing);
+    typing = setTimeout(search, 150);
+  });
+  let latest = 0; // only the newest search may draw its results
 
   async function run(query: string) {
-    list.replaceChildren();
-    if (!query.trim()) return (status.textContent = '');
+    const id = ++latest;
+    if (!query.trim()) {
+      list.replaceChildren();
+      return (status.textContent = '');
+    }
     let pagefind;
     try {
       pagefind = await ready;
@@ -47,6 +55,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     const found = await pagefind.search(query);
     const seconds = ((performance.now() - start) / 1000).toFixed(3);
     const results: Result[] = await Promise.all(found.results.slice(0, 20).map((r: any) => r.data()));
+    if (id !== latest) return;
+    list.replaceChildren();
     status.textContent = `${found.results.length} result${found.results.length === 1 ? '' : 's'} (${seconds} seconds)`;
     for (const r of results) {
       const li = document.createElement('li');
@@ -66,10 +76,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
   }
 
+  function search() {
+    history.replaceState(null, '', input.value ? `?q=${encodeURIComponent(input.value)}` : location.pathname);
+    run(input.value);
+  }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    history.replaceState(null, '', `?q=${encodeURIComponent(input.value)}`);
-    run(input.value);
+    clearTimeout(typing);
+    search();
   });
 
   const q = new URLSearchParams(location.search).get('q');
