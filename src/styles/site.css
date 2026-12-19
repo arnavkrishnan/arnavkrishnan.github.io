@@ -187,37 +187,6 @@ figure {
   height: auto;
   border: 1px solid #ddd;
 }
-.portrait-wrap {
-  position: relative;
-  display: inline-block;
-  line-height: 0;
-}
-.portrait-ascii {
-  display: none;
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid #ddd;
-  background: #fff;
-  color: #000;
-  font: 2.416px/2.416px Menlo, Consolas, monospace; /* 220 columns across the 320px photo */
-  cursor: default;
-}
-@media (hover: hover) {
-  .portrait-wrap:hover .portrait-ascii {
-    display: block;
-  }
-}
-@media (hover: none) {
-  .portrait-wrap.ascii .portrait-ascii {
-    display: block;
-  }
-}
-html:not(.dark) .portrait-wrap .dark-only,
-html.dark .portrait-wrap .light-only {
-  display: none;
-}
 
 .figure img {
   width: 100%;
@@ -366,14 +335,9 @@ html.dark .mono-box {
 html.dark .portrait,
 html.dark .gallery img,
 html.dark .video,
-html.dark .portrait-ascii,
 html.dark .doc,
 html.dark iframe {
   border-color: #444;
-}
-html.dark .portrait-ascii {
-  background: #111;
-  color: #ddd;
 }
 html.dark .doc-pdf {
   color: #8ab4f8;
