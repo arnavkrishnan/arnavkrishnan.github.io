@@ -28,6 +28,7 @@ const width = (files: File[]) => Math.max(...files.map((f) => f.path.length), 0)
 ---
 <BaseLayout title="Changes" description="Every change to this site, newest first." searchable={false}>
   <h1>Changes</h1>
+  <p class="muted">You can click on a change to expand it.</p>
 
   <div class="log">
     {commits.map((c) => (
