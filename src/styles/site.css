@@ -30,7 +30,8 @@ figure {
 
 .menubar {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
 }
 .menubar .top {
   color: inherit;
@@ -289,7 +290,7 @@ figure {
   margin: 1rem 0 0;
 }
 
-/* DARK MODE: html.dark is set when chosen with the footer toggle (BaseLayout). */
+/* DARK MODE: html.dark is set when chosen with the menu bar toggle (BaseLayout). */
 
 html.dark {
   color-scheme: dark;

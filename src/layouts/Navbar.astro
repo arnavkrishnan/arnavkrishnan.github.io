@@ -21,6 +21,7 @@ const inside = (href: string) => path === href || path.startsWith(href + '/');
   <a href="https://arnavkrishnan.github.io/series-test/" class="top" data-confirm>series-test</a>
   <a href="https://arnavkrishnan.github.io/trig-speedtest/" class="top" data-confirm>trig-speedtest</a>
   <a href="/search" class:list={['top', { active: path === '/search' }]}>Search</a>
+  <a href="#" id="theme-toggle" class="top">Dark mode</a>
 </nav>
 <hr />
 
@@ -62,5 +63,20 @@ const inside = (href: string) => path === href || path.startsWith(href + '/');
     const box = document.getElementById('search-input');
     if (box) box.focus();
     else location.href = '/search';
+  });
+</script>
+
+<script>
+  const toggle = document.getElementById('theme-toggle')!;
+  const label = () => (toggle.textContent = document.documentElement.classList.contains('dark') ? 'Light mode' : 'Dark mode');
+  label();
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    // Fade the colors briefly, only when switching (not on page load).
+    document.documentElement.classList.add('theme-fade');
+    setTimeout(() => document.documentElement.classList.remove('theme-fade'), 400);
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    label();
   });
 </script>
